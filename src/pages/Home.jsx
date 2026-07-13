@@ -102,6 +102,16 @@ export default function Home() {
     box-shadow: 0 0 0 2px rgba(255,255,255,0.4), 0 0 rgba(0,0,0,0.5);
     transform: translate3d(0, 0, -1em);
   }
+
+  /* Smaller Shop Now button on mobile */
+  @media (max-width: 767px) {
+    .shop-btn {
+      font-size: 11px;
+      padding: 0.65em 1.5em;
+      gap: 6px;
+      border-radius: 0.6em;
+    }
+  }
 `}</style>
 
       {/* Hero Carousel */}
@@ -114,9 +124,9 @@ export default function Home() {
             <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/50" />
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
-              <p className="text-sm uppercase tracking-widest text-gray-300 mb-4">{slide.tag}</p>
-              <h1 className="text-5xl md:text-7xl font-bold mb-6">{slide.title}</h1>
-              <p className="text-gray-300 text-lg mb-10 max-w-md">{slide.sub}</p>
+              <p className="text-xs sm:text-sm uppercase tracking-widest text-gray-300 mb-2 sm:mb-4">{slide.tag}</p>
+              <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold mb-3 sm:mb-6">{slide.title}</h1>
+              <p className="text-gray-300 text-sm sm:text-lg mb-6 sm:mb-10 max-w-md">{slide.sub}</p>
 
               <Link to="/products" className="shop-btn">
                 <span>Shop Now</span>
@@ -128,8 +138,9 @@ export default function Home() {
           </div>
         ))}
 
-        <button onClick={prev} className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-2xl transition backdrop-blur-sm rounded-full">‹</button>
-        <button onClick={next} className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-2xl transition backdrop-blur-sm rounded-full">›</button>
+        {/* Arrow buttons - hidden on mobile, visible from tablet up */}
+        <button onClick={prev} className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 hover:bg-white/40 text-white items-center justify-center text-2xl transition backdrop-blur-sm rounded-full">‹</button>
+        <button onClick={next} className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/20 hover:bg-white/40 text-white items-center justify-center text-2xl transition backdrop-blur-sm rounded-full">›</button>
 
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
           {slides.map((_, i) => (

@@ -17,7 +17,7 @@ export default function Register() {
   const filled = (val) => val.length > 0
 
   return (
-    <div className={`min-h-screen flex items-center justify-center px-4 transition-colors duration-300 ${dark ? 'bg-black text-white' : 'bg-gray-50 text-black'}`}>
+    <div className={`min-h-screen flex items-start sm:items-center justify-center px-4 pt-24 sm:pt-28 pb-8 transition-colors duration-300 ${dark ? 'bg-black text-white' : 'bg-gray-50 text-black'}`}>
 
       <style>{`
         @keyframes rotateBorder1 {
@@ -34,6 +34,9 @@ export default function Register() {
           padding: 2px;
           overflow: hidden;
           background: transparent;
+          isolation: isolate;
+          contain: paint;
+          clip-path: inset(0 round 16px);
         }
         .border-wrapper::before {
           content: '';
@@ -75,25 +78,25 @@ export default function Register() {
 
       <div className="w-full max-w-md">
         <div className="border-wrapper">
-          <div className={`card-content px-10 py-12 ${dark ? 'bg-black' : 'bg-white'}`}>
+          <div className={`card-content px-6 sm:px-10 py-6 sm:py-12 ${dark ? 'bg-black' : 'bg-white'}`}>
 
             {/* Logo */}
-            <div className="flex justify-center mb-8">
+            <div className="flex justify-center mb-4 sm:mb-8">
               <Link to="/" className="flex gap-1">
                 {['R','Y','L','E'].map((letter) => (
-                  <span key={letter} style={{fontFamily:'Ultra, serif'}} className={`border-2 w-10 h-10 flex items-center justify-center text-xl ${dark ? 'border-white text-white' : 'border-black text-black'}`}>
+                  <span key={letter} style={{fontFamily:'Ultra, serif'}} className={`border-2 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-base sm:text-xl ${dark ? 'border-white text-white' : 'border-black text-black'}`}>
                     {letter}
                   </span>
                 ))}
               </Link>
             </div>
 
-            <h2 className="text-2xl font-bold text-center mb-2">Create your account</h2>
-            <p className="text-center text-sm text-gray-400 mb-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-center mb-2">Create your account</h2>
+            <p className="text-center text-xs sm:text-sm text-gray-400 mb-6 sm:mb-8">
               Join RYLE and discover exclusive fashion.<br/>New drops every week.
             </p>
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:gap-4">
 
               {/* Name */}
               <div className="relative">
@@ -103,7 +106,7 @@ export default function Register() {
                   value={form.name}
                   onChange={(e) => setForm({...form, name: e.target.value})}
                   placeholder="Full name"
-                  className={`w-full border rounded-lg px-4 py-3 text-sm focus:outline-none transition-all duration-300 bg-transparent
+                  className={`w-full border rounded-lg px-4 py-2.5 sm:py-3 text-sm focus:outline-none transition-all duration-300 bg-transparent
                     ${filled(form.name)
                       ? dark ? 'border-white text-white' : 'border-black text-black'
                       : dark ? 'border-gray-700 text-white placeholder-gray-500' : 'border-gray-300 text-black placeholder-gray-400'
@@ -122,7 +125,7 @@ export default function Register() {
                   value={form.email}
                   onChange={(e) => setForm({...form, email: e.target.value})}
                   placeholder="Email address"
-                  className={`w-full border rounded-lg px-4 py-3 text-sm focus:outline-none transition-all duration-300 bg-transparent
+                  className={`w-full border rounded-lg px-4 py-2.5 sm:py-3 text-sm focus:outline-none transition-all duration-300 bg-transparent
                     ${filled(form.email)
                       ? dark ? 'border-white text-white' : 'border-black text-black'
                       : dark ? 'border-gray-700 text-white placeholder-gray-500' : 'border-gray-300 text-black placeholder-gray-400'
@@ -141,7 +144,7 @@ export default function Register() {
                   value={form.password}
                   onChange={(e) => setForm({...form, password: e.target.value})}
                   placeholder="Password"
-                  className={`w-full border rounded-lg px-4 py-3 text-sm focus:outline-none transition-all duration-300 bg-transparent pr-12
+                  className={`w-full border rounded-lg px-4 py-2.5 sm:py-3 text-sm focus:outline-none transition-all duration-300 bg-transparent pr-12
                     ${filled(form.password)
                       ? dark ? 'border-white text-white' : 'border-black text-black'
                       : dark ? 'border-gray-700 text-white placeholder-gray-500' : 'border-gray-300 text-black placeholder-gray-400'
@@ -170,7 +173,7 @@ export default function Register() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg text-sm uppercase tracking-widest font-semibold transition-all duration-300 mt-2 relative overflow-hidden group border border-white text-white"
+                className="w-full py-2.5 sm:py-3 rounded-lg text-sm uppercase tracking-widest font-semibold transition-all duration-300 mt-2 relative overflow-hidden group border border-white text-white"
               >
                 <span className="absolute inset-0 bg-white translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-in-out" />
                 <span className="relative z-10 group-hover:text-black transition-colors duration-300">Let's Start →</span>
@@ -178,7 +181,7 @@ export default function Register() {
             </form>
 
             {/* Divider */}
-            <div className="flex items-center gap-3 my-6">
+            <div className="flex items-center gap-3 my-4 sm:my-6">
               <div className={`flex-1 h-px ${dark ? 'bg-gray-800' : 'bg-gray-200'}`} />
               <span className="text-xs text-gray-500 uppercase tracking-widest">or</span>
               <div className={`flex-1 h-px ${dark ? 'bg-gray-800' : 'bg-gray-200'}`} />
@@ -186,7 +189,7 @@ export default function Register() {
 
             {/* Social */}
             <div className="flex gap-3">
-              <button className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm border transition ${dark ? 'border-gray-700 hover:border-gray-500 text-white' : 'border-gray-300 hover:border-gray-400 text-black'}`}>
+              <button className={`flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm border transition ${dark ? 'border-gray-700 hover:border-gray-500 text-white' : 'border-gray-300 hover:border-gray-400 text-black'}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                   <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -195,7 +198,7 @@ export default function Register() {
                 </svg>
                 Google
               </button>
-              <button className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm border transition ${dark ? 'border-gray-700 hover:border-gray-500 text-white' : 'border-gray-300 hover:border-gray-400 text-black'}`}>
+              <button className={`flex-1 flex items-center justify-center gap-2 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm border transition ${dark ? 'border-gray-700 hover:border-gray-500 text-white' : 'border-gray-300 hover:border-gray-400 text-black'}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                 </svg>
@@ -203,7 +206,7 @@ export default function Register() {
               </button>
             </div>
 
-            <p className="text-center text-sm text-gray-400 mt-6">
+            <p className="text-center text-xs sm:text-sm text-gray-400 mt-4 sm:mt-6">
               Already have an account?{' '}
               <Link to="/login" className={`font-semibold underline ${dark ? 'text-white' : 'text-black'}`}>Sign In</Link>
             </p>
